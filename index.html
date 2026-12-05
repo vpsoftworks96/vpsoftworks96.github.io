@@ -1,77 +1,882 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>VP Softworks | Android Apps</title>
-
-    <meta name="description"
-          content="VP Softworks creates useful Android apps to solve everyday problems.">
-
-    <meta name="theme-color" content="#f5f8fc">
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-    <header>
-        <div class="header-container">
-            <a class="brand" href="./" aria-label="VP Softworks home">
-                <img src="vp-softworks-logo.png"
-                     alt="VP Softworks Logo">
+<html class="scroll-smooth" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>VP Softworks | Practical Android Apps</title>
+    <meta
+      content="VP Softworks builds simple, practical Android applications that solve everyday problems."
+      name="description"
+    />
+    <meta content="#ffffff" name="theme-color" />
+    <meta content="light dark" name="color-scheme" />
+    <meta content="" name="darkreader-lock" />
+    <link href="images/vp-softworks-mark.png" rel="icon" type="image/png" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("vp-theme");
+          if (t === "light" || t === "dark")
+            document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+    <meta content="VP Softworks | Practical Android Apps" property="og:title" />
+    <meta
+      content="Simple, practical and user-friendly Android applications for everyday needs."
+      property="og:description"
+    />
+    <meta content="images/hero.png" property="og:image" />
+    <link href="style.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "rgb(var(--c-primary) / <alpha-value>)",
+              secondary: "rgb(var(--c-primary) / <alpha-value>)",
+              link: "rgb(var(--c-link) / <alpha-value>)",
+              "electric-blue": "rgb(var(--c-electric) / <alpha-value>)",
+              "deep-navy": "rgb(var(--c-footer) / <alpha-value>)",
+              muted: "rgb(var(--c-muted) / <alpha-value>)",
+              tertiary: "#E5E7EB",
+              neutral: "#FFFFFF",
+              surface: "rgb(var(--c-surface) / <alpha-value>)",
+              "surface-subtle": "rgb(var(--c-surface-subtle) / <alpha-value>)",
+              "on-surface": "rgb(var(--c-on-surface) / <alpha-value>)",
+              error: "#D92D20",
+              border: "rgb(var(--c-border) / <alpha-value>)",
+            },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              md: "8px",
+              lg: "12px",
+              xl: "16px",
+              full: "9999px",
+            },
+            spacing: {
+              xs: "4px",
+              sm: "16px",
+              md: "20px",
+              lg: "24px",
+              xl: "40px",
+              gutter: "16px",
+              section: "64px",
+            },
+            fontFamily: {
+              headline: ['"Inter"', "sans-serif"],
+              body: ['"Inter"', "sans-serif"],
+              label: ['"Inter"', "sans-serif"],
+              caption: ['"Inter"', "sans-serif"],
+            },
+            fontSize: {
+              "headline-display": [
+                "48px",
+                {
+                  lineHeight: "58px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-display-mobile": [
+                "32px",
+                {
+                  lineHeight: "40px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "700",
+                },
+              ],
+              "headline-lg": [
+                "39px",
+                {
+                  lineHeight: "48px",
+                  letterSpacing: "-0.144px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg-mobile": [
+                "30px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.1px",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.12px",
+                  fontWeight: "400",
+                },
+              ],
+              "headline-sm": [
+                "26px",
+                { lineHeight: "31px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-lg": [
+                "21px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "0.231px",
+                  fontWeight: "400",
+                },
+              ],
+              "body-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-sm": [
+                "14px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "16px",
+                { lineHeight: "20px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-md": [
+                "14px",
+                { lineHeight: "18px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.02em",
+                  fontWeight: "400",
+                },
+              ],
+              caption: [
+                "12px",
+                { lineHeight: "16px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "150ms",
+              "surface-enter": "240ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-surface text-on-surface font-body antialiased">
+    <div class="min-h-screen flex flex-col">
+      <!-- Sticky Light Navigation -->
+      <header
+        class="sticky top-0 z-50 bg-surface/95 border-b border-border transition-colors duration-state-change ease-state-change"
+        id="site-header"
+      >
+        <div
+          class="max-w-5xl mx-auto px-lg h-[72px] md:h-20 flex items-center justify-between gap-lg"
+        >
+          <a
+            class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+            href="#top"
+          >
+            <img
+              alt="VP Softworks - Software Solutions"
+              class="only-light h-11 sm:h-12 lg:h-14 w-auto max-w-[calc(100vw-140px)]"
+              height="56"
+              src="images/vp-softworks-logo-horizontal.png"
+              width="287"
+            />
+            <img
+              alt="VP Softworks - Software Solutions"
+              class="only-dark h-11 sm:h-12 lg:h-14 w-auto max-w-[calc(100vw-140px)]"
+              height="56"
+              src="images/vp-softworks-logo-horizontal-dark.png"
+              width="287"
+            />
+          </a>
+          <div class="hidden lg:flex items-center gap-lg">
+            <nav aria-label="Primary" class="flex items-center gap-lg">
+              <a
+                class="nav-link font-label text-label-md text-on-surface"
+                data-design-text-token="label-md"
+                href="#top"
+              >
+                Home
+              </a>
+              <a
+                class="nav-link font-label text-label-md text-on-surface"
+                data-design-text-token="label-md"
+                href="#apps"
+              >
+                Our Apps
+              </a>
+              <a
+                class="nav-link font-label text-label-md text-on-surface"
+                data-design-text-token="label-md"
+                href="#about"
+              >
+                About Us
+              </a>
+              <a
+                class="nav-link font-label text-label-md text-on-surface"
+                data-design-text-token="label-md"
+                href="#share-idea"
+              >
+                Share Your Idea
+              </a>
+              <a
+                class="nav-link font-label text-label-md text-on-surface"
+                data-design-text-token="label-md"
+                href="#contact"
+              >
+                Contact
+              </a>
+            </nav>
+            <a
+              class="inline-flex items-center justify-center h-10 px-gutter py-2 rounded-sm bg-primary text-neutral font-label text-label-md transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              href="#apps"
+            >
+              <span data-design-text-token="label-md"> Explore Our Apps </span>
             </a>
+            <button
+              aria-label="Switch between light and dark theme"
+              class="theme-toggle inline-flex items-center justify-center w-10 h-10 rounded-sm border border-border bg-surface text-on-surface hover:border-primary"
+              data-theme-toggle
+              title="Switch theme"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="only-light material-symbols-outlined text-[20px]"
+                >dark_mode</span
+              >
+              <span
+                aria-hidden="true"
+                class="only-dark material-symbols-outlined text-[20px]"
+                >light_mode</span
+              >
+            </button>
+          </div>
+          <div class="lg:hidden flex items-center gap-2">
+            <button
+              aria-label="Switch between light and dark theme"
+              class="theme-toggle inline-flex items-center justify-center w-10 h-10 rounded-sm border border-border bg-surface text-on-surface hover:border-primary"
+              data-theme-toggle
+              title="Switch theme"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="only-light material-symbols-outlined text-[20px]"
+                >dark_mode</span
+              >
+              <span
+                aria-hidden="true"
+                class="only-dark material-symbols-outlined text-[20px]"
+                >light_mode</span
+              >
+            </button>
+            <button
+              aria-expanded="false"
+              aria-label="Toggle navigation menu"
+              class="inline-flex items-center justify-center w-10 h-10 rounded-sm border border-border bg-surface text-on-surface"
+              data-component-id="button-icon"
+              data-component-type="button"
+              data-component-variant="icon"
+              id="mobile-menu-toggle"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="material-symbols-outlined text-[20px]"
+              >
+                menu
+              </span>
+            </button>
+          </div>
         </div>
-    </header>
-
-    <main>
-
-        <section class="hero">
-            <h1>Simple Apps for Everyday Needs</h1>
-
-            <p>
-                VP Softworks creates practical Android applications
-                designed to make everyday tasks easier.
-            </p>
-        </section>
-
-        <section class="app">
-            <h2>Train Booking Reminder</h2>
-
-            <p>
-                Never miss your train ticket booking window.
-                Get timely reminders for train ticket bookings.
-            </p>
-
-            <a class="button"
-               href="https://play.google.com/store/apps/details?id=com.vpsoftworks.trainbookingreminder"
-               target="_blank"
-               rel="noopener noreferrer">
-                View on Google Play
+        <nav
+          aria-label="Mobile"
+          class="hidden lg:hidden border-t border-border bg-surface px-lg py-md"
+          id="mobile-menu"
+        >
+          <div class="flex flex-col gap-sm">
+            <a
+              class="py-1 font-label text-label-md text-on-surface"
+              data-design-text-token="label-md"
+              href="#top"
+            >
+              Home
             </a>
-        </section>
-
-        <section class="app">
-            <h2>Have an App Idea?</h2>
-
-            <p>
-                Share your idea with VP Softworks.
-                We are interested in building useful applications
-                that solve real-world problems.
+            <a
+              class="py-1 font-label text-label-md text-on-surface"
+              data-design-text-token="label-md"
+              href="#apps"
+            >
+              Our Apps
+            </a>
+            <a
+              class="py-1 font-label text-label-md text-on-surface"
+              data-design-text-token="label-md"
+              href="#about"
+            >
+              About Us
+            </a>
+            <a
+              class="py-1 font-label text-label-md text-on-surface"
+              data-design-text-token="label-md"
+              href="#share-idea"
+            >
+              Share Your Idea
+            </a>
+            <a
+              class="py-1 font-label text-label-md text-on-surface"
+              data-design-text-token="label-md"
+              href="#contact"
+            >
+              Contact
+            </a>
+          </div>
+        </nav>
+      </header>
+      <main class="flex-1" id="top">
+        <!-- Bright Spacious Light Hero Section -->
+        <section
+          class="relative overflow-hidden bg-gradient-to-b from-surface via-surface to-surface-subtle py-section border-b border-border"
+        >
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full bg-primary/5 blur-3xl"
+          ></div>
+          <div
+            class="relative max-w-5xl mx-auto px-lg flex flex-col items-center text-center gap-lg anim-fade-up"
+          >
+            <img
+              alt="VP Softworks - Software Solutions"
+              class="only-light h-28 md:h-36 w-auto"
+              height="144"
+              src="images/vp-softworks-logo-full.png"
+              width="216"
+            />
+            <img
+              alt="VP Softworks - Software Solutions"
+              class="only-dark h-28 md:h-36 w-auto"
+              height="144"
+              src="images/vp-softworks-logo-full-dark.png"
+              width="216"
+            />
+            <span
+              class="font-label text-label-md text-link"
+              data-component-id="typography-label"
+              data-component-type="typography"
+              data-component-variant="label"
+              data-design-text-token="label-md"
+            >
+              VP Softworks &middot; Software Solutions
+            </span>
+            <h1
+              class="font-headline text-headline-display-mobile md:text-headline-display text-on-surface text-balance max-w-3xl"
+              data-component-id="typography-display"
+              data-component-type="typography"
+              data-component-variant="display"
+              data-design-text-token="headline-display"
+            >
+              Technology That Makes Everyday Life Easier.
+            </h1>
+            <p
+              class="font-body text-body-lg text-muted text-pretty max-w-2xl"
+              data-component-id="typography-body"
+              data-component-type="typography"
+              data-component-variant="body"
+              data-design-text-token="body-lg"
+            >
+              We build simple, practical and user-friendly Android applications
+              designed to solve real-world problems and make everyday tasks
+              easier.
             </p>
-
-            <p>
-                Have an idea? Let's build something useful together.
-            </p>
+            <div
+              class="flex flex-wrap items-center justify-center gap-gutter pt-xs"
+            >
+              <a
+                class="inline-flex items-center justify-center h-10 px-gutter py-2 rounded-sm bg-primary text-neutral font-label text-label-md transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                href="#apps"
+              >
+                <span data-design-text-token="label-md">
+                  Explore Our Apps
+                </span>
+              </a>
+              <a
+                class="inline-flex items-center justify-center h-10 px-gutter py-2 rounded-sm border border-border bg-surface text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                href="#share-idea"
+              >
+                <span data-design-text-token="label-md"> Share Your Idea </span>
+              </a>
+            </div>
+            <div class="w-full pt-md">
+              <div
+                class="hero-frame rounded-lg border border-border overflow-hidden bg-surface shadow-sm"
+              >
+                <img
+                  alt="VP Softworks practical Android apps: Train Booking Reminder and Client Khata"
+                  class="hero-image"
+                  src="images/hero.png"
+                  width="1672"
+                  height="941"
+                  loading="eager"
+                />
+              </div>
+            </div>
+          </div>
         </section>
-
-    </main>
-
-    <footer>
-        <p>&copy; 2026 VP Softworks. All rights reserved.</p>
-    </footer>
-
-</body>
+        <!-- Our Applications (Soft Off-White Section with White Cards & App Screenshots) -->
+        <section
+          class="bg-surface-subtle py-section border-b border-border"
+          id="apps"
+        >
+          <div class="max-w-5xl mx-auto px-lg flex flex-col gap-xl">
+            <div
+              class="flex flex-col md:flex-row md:items-end justify-between gap-gutter"
+            >
+              <div class="flex flex-col gap-xs">
+                <span
+                  class="font-label text-label-md text-link"
+                  data-design-text-token="label-md"
+                >
+                  Our Applications
+                </span>
+                <h2
+                  class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface"
+                  data-design-text-token="headline-lg"
+                >
+                  Apps Built With Purpose.
+                </h2>
+                <p
+                  class="font-body text-body-md text-muted"
+                  data-design-text-token="body-md"
+                >
+                  Explore useful applications developed by VP Softworks.
+                </p>
+              </div>
+              <div
+                aria-label="Filter applications by category"
+                class="flex flex-wrap items-center gap-gutter"
+                role="group"
+              >
+                <button
+                  class="app-filter-btn h-10 px-gutter rounded-sm bg-primary text-neutral font-label text-label-md"
+                  data-design-text-token="label-md"
+                  data-filter="all"
+                  type="button"
+                >
+                  All Apps
+                </button>
+                <button
+                  class="app-filter-btn h-10 px-gutter rounded-sm border border-border bg-surface text-on-surface font-label text-label-md hover:border-primary"
+                  data-design-text-token="label-md"
+                  data-filter="Travel &amp; Productivity"
+                  type="button"
+                >
+                  Travel &amp; Productivity
+                </button>
+                <button
+                  class="app-filter-btn h-10 px-gutter rounded-sm border border-border bg-surface text-on-surface font-label text-label-md hover:border-primary"
+                  data-design-text-token="label-md"
+                  data-filter="Business &amp; Productivity"
+                  type="button"
+                >
+                  Business &amp; Productivity
+                </button>
+              </div>
+            </div>
+            <!-- Extensible VP_APPS Grid -->
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch"
+              id="apps-list"
+            >
+              <!-- Populated dynamically from VP_APPS -->
+            </div>
+          </div>
+        </section>
+        <!-- Craft & Philosophy -->
+        <section
+          class="bg-surface py-section border-b border-border"
+          id="craft"
+        >
+          <div class="max-w-5xl mx-auto px-lg flex flex-col gap-xl">
+            <div
+              class="flex flex-col items-center text-center gap-sm max-w-2xl mx-auto"
+            >
+              <span
+                class="font-label text-label-md text-link"
+                data-design-text-token="label-md"
+              >
+                Engineering Philosophy
+              </span>
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance"
+                data-design-text-token="headline-lg"
+              >
+                Software That Works for You.
+              </h2>
+              <p
+                class="font-body text-body-md text-muted text-pretty"
+                data-design-text-token="body-md"
+              >
+                Every application starts with an everyday friction point and is
+                refined until only what is essential remains.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+              <div
+                class="flex flex-col gap-xs rounded-md border border-border bg-surface-subtle p-lg"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-[20px] text-link"
+                >
+                  bolt
+                </span>
+                <h3
+                  class="font-headline text-headline-sm text-on-surface"
+                  data-design-text-token="headline-sm"
+                >
+                  Simple
+                </h3>
+                <p
+                  class="font-body text-body-md text-muted text-pretty"
+                  data-design-text-token="body-md"
+                >
+                  Easy-to-use applications without unnecessary complexity.
+                </p>
+              </div>
+              <div
+                class="flex flex-col gap-xs rounded-md border border-border bg-surface-subtle p-lg"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-[20px] text-link"
+                >
+                  build
+                </span>
+                <h3
+                  class="font-headline text-headline-sm text-on-surface"
+                  data-design-text-token="headline-sm"
+                >
+                  Practical
+                </h3>
+                <p
+                  class="font-body text-body-md text-muted text-pretty"
+                  data-design-text-token="body-md"
+                >
+                  Built to solve real everyday problems.
+                </p>
+              </div>
+              <div
+                class="flex flex-col gap-xs rounded-md border border-border bg-surface-subtle p-lg"
+              >
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-[20px] text-link"
+                >
+                  verified_user
+                </span>
+                <h3
+                  class="font-headline text-headline-sm text-on-surface"
+                  data-design-text-token="headline-sm"
+                >
+                  Reliable
+                </h3>
+                <p
+                  class="font-body text-body-md text-muted text-pretty"
+                  data-design-text-token="body-md"
+                >
+                  Designed with usability and performance in mind.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- About VP Softworks -->
+        <section
+          class="bg-surface-subtle py-section border-b border-border"
+          id="about"
+        >
+          <div
+            class="max-w-5xl mx-auto px-lg flex flex-col items-center text-center gap-md"
+          >
+            <div class="flex flex-col items-center gap-xs">
+              <span
+                class="font-label text-label-md text-link"
+                data-design-text-token="label-md"
+              >
+                About VP Softworks
+              </span>
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface"
+                data-design-text-token="headline-lg"
+              >
+                Small Ideas. Useful Solutions.
+              </h2>
+            </div>
+            <p
+              class="font-body text-body-lg text-muted max-w-2xl text-pretty"
+              data-design-text-token="body-lg"
+            >
+              VP Softworks is focused on creating simple, practical and reliable
+              software solutions. We believe technology should make everyday
+              life easier, not more complicated. Our goal is to develop
+              applications that solve real-world problems.
+            </p>
+            <div>
+              <a
+                class="inline-flex items-center gap-1 p-0 text-link font-label text-label-md hover:underline"
+                data-component-id="button-tertiary"
+                data-component-type="button"
+                data-component-variant="tertiary"
+                href="#apps"
+              >
+                <span data-design-text-token="label-md">
+                  Explore our applications
+                </span>
+                <span
+                  aria-hidden="true"
+                  class="material-symbols-outlined text-[16px]"
+                >
+                  arrow_forward
+                </span>
+              </a>
+            </div>
+          </div>
+        </section>
+        <!-- Share Your Idea & Contact -->
+        <section class="bg-surface py-section" id="share-idea">
+          <div
+            class="max-w-5xl mx-auto px-lg flex flex-col items-center text-center gap-lg"
+          >
+            <div class="flex flex-col items-center gap-sm max-w-2xl">
+              <span
+                class="font-label text-label-md text-link"
+                data-design-text-token="label-md"
+              >
+                Share Your Idea
+              </span>
+              <h2
+                class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance"
+                data-design-text-token="headline-lg"
+              >
+                Have an Idea? Let's Build It.
+              </h2>
+              <p
+                class="font-body text-body-md text-muted text-pretty"
+                data-design-text-token="body-md"
+              >
+                Have an idea for an application that could solve a real problem?
+                Share it with VP Softworks. We are always interested in
+                exploring useful ideas and turning them into practical
+                applications.
+              </p>
+              <div class="pt-xs">
+                <a
+                  class="inline-flex items-center justify-center gap-2 h-10 px-gutter py-2 rounded-sm bg-primary text-neutral font-label text-label-md transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  data-component-id="button-with-icon"
+                  data-component-type="button"
+                  data-component-variant="with-icon"
+                  href="mailto:vpsoftworks96@gmail.com?subject=App%20Idea%20for%20VP%20Softworks"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-[18px]"
+                  >
+                    mail
+                  </span>
+                  <span data-design-text-token="label-md">
+                    Share Your Idea
+                  </span>
+                </a>
+              </div>
+            </div>
+            <div
+              class="w-full max-w-2xl rounded-md bg-surface border border-border shadow-sm p-gutter flex flex-col sm:flex-row items-center justify-between gap-gutter text-left"
+              id="contact"
+            >
+              <div class="flex flex-col gap-xs">
+                <span
+                  class="font-label text-label-sm text-muted"
+                  data-design-text-token="label-sm"
+                >
+                  Direct Contact
+                </span>
+                <a
+                  class="font-label text-label-lg text-link hover:underline"
+                  data-design-text-token="label-lg"
+                  href="mailto:vpsoftworks96@gmail.com"
+                >
+                  vpsoftworks96@gmail.com
+                </a>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <a
+                  class="inline-flex items-center justify-center gap-1.5 h-10 px-gutter rounded-sm border border-border bg-surface text-on-surface font-label text-label-md hover:border-primary"
+                  href="https://play.google.com/store/apps/details?id=com.vpsoftworks.trainbookingreminder"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <span
+                    aria-hidden="true"
+                    class="material-symbols-outlined text-[18px]"
+                  >
+                    shop
+                  </span>
+                  <span data-design-text-token="label-md"> Google Play </span>
+                </a>
+                <a
+                  aria-label="VP Softworks on Instagram"
+                  class="inline-flex items-center justify-center gap-1.5 h-10 px-gutter rounded-sm border border-border bg-surface text-on-surface font-label text-label-md hover:border-primary"
+                  data-social="instagram"
+                  hidden
+                  href="#"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="w-[18px] h-[18px]"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                  >
+                    <rect height="18" rx="5" width="18" x="3" y="3"></rect>
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <circle
+                      cx="17.5"
+                      cy="6.5"
+                      fill="currentColor"
+                      r="1"
+                      stroke="none"
+                    ></circle>
+                  </svg>
+                  <span data-design-text-token="label-md"> Instagram </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Contrasting Deep Navy Footer -->
+      <footer class="bg-deep-navy text-neutral" id="site-footer">
+        <div
+          class="max-w-5xl mx-auto px-lg py-lg flex flex-col sm:flex-row items-center justify-between gap-gutter"
+        >
+          <div class="flex items-center gap-3">
+            <img
+              alt="VP Softworks logo"
+              class="h-16 w-auto"
+              height="64"
+              src="images/vp-softworks-logo-full-dark.png"
+              width="96"
+            />
+            <span
+              class="font-caption text-caption text-neutral/80"
+              data-design-text-token="caption"
+            >
+              &copy; 2026 VP Softworks. Software Solutions.
+            </span>
+          </div>
+          <nav aria-label="Footer" class="flex flex-wrap items-center gap-lg">
+            <a
+              class="font-caption text-caption text-neutral/80 hover:text-neutral"
+              data-design-text-token="caption"
+              href="#top"
+            >
+              Home
+            </a>
+            <a
+              class="font-caption text-caption text-neutral/80 hover:text-neutral"
+              data-design-text-token="caption"
+              href="#apps"
+            >
+              Our Apps
+            </a>
+            <a
+              class="font-caption text-caption text-neutral/80 hover:text-neutral"
+              data-design-text-token="caption"
+              href="#about"
+            >
+              About Us
+            </a>
+            <a
+              class="font-caption text-caption text-neutral/80 hover:text-neutral"
+              data-design-text-token="caption"
+              href="#share-idea"
+            >
+              Share Your Idea
+            </a>
+            <a
+              class="font-caption text-caption text-neutral hover:underline"
+              data-design-text-token="caption"
+              href="https://play.google.com/store/apps/details?id=com.vpsoftworks.trainbookingreminder"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Train Booking Reminder
+            </a>
+            <a
+              aria-label="VP Softworks on Instagram"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-neutral/30 text-neutral/80 hover:border-neutral"
+              data-social="instagram"
+              hidden
+              href="#"
+              title="Instagram"
+            >
+              <svg
+                aria-hidden="true"
+                class="w-[18px] h-[18px]"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <rect height="18" rx="5" width="18" x="3" y="3"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle
+                  cx="17.5"
+                  cy="6.5"
+                  fill="currentColor"
+                  r="1"
+                  stroke="none"
+                ></circle>
+              </svg>
+            </a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+    <script defer="" src="app.js"></script>
+  </body>
 </html>
